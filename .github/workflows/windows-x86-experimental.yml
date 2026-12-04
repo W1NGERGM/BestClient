@@ -36,7 +36,12 @@ jobs:
 
       - name: Install Rust x86 target
         shell: pwsh
-        run: rustup target add i686-pc-windows-gnu
+        run: |
+          rustup target add i686-pc-windows-gnu
+          $rustcPath = (Get-Command rustc -ErrorAction Stop).Source
+          $rustBin = Split-Path $rustcPath
+          Add-Content -Path $env:GITHUB_PATH -Value $rustBin
+          Write-Host "Added Rust toolchain directory to PATH: $rustBin"
 
       - name: Show toolchain versions
         run: |
