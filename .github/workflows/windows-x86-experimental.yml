@@ -2,6 +2,9 @@ name: Experimental Windows x86 build
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - win7-x86-experimental
 
 permissions:
   contents: read
