@@ -2,6 +2,9 @@ name: Experimental Windows x86 build
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - win7-x86-experimental
 
 permissions:
   contents: read
@@ -57,6 +60,8 @@ jobs:
           cmake -S . -B build-x86 -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/mingw32-msys2.toolchain \
             -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS_RELEASE="-O0 -DNDEBUG" \
+            -DSECURITY_COMPILER_FLAGS=OFF \
             -DPREFER_BUNDLED_LIBS=ON \
             -DVULKAN=OFF \
             -DDOWNLOAD_GTEST=OFF \
