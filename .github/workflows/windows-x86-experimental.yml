@@ -127,6 +127,27 @@ jobs:
           ls -l steam-stub-relative.o 2>&1
           exit 0
 
+      - name: Isolate GCC flags on Steam stub
+        run: |
+          set +e
+          cd build-x86
+          COMMON="-DCONF_AUTOUPDATE -DCONF_DISCORD -DCONF_INFORM_UPDATE -DGLEW_STATIC -DNOGDI -DNOMINMAX -DNTDDI_VERSION=0x06000000 -DUNICODE -DWIN32_LEAN_AND_MEAN -D_FILE_OFFSET_BITS=64 -D_GLIBCXX_ASSERTIONS -D_LIBCPP_DEBUG=0 -D_UNICODE -D_WIN32_WINNT=0x0600 -Dsteam_api_EXPORTS -I src -I ../src -I ../src/rust-bridge -isystem ../ddnet-libs/curl/include -isystem ../ddnet-libs/sqlite3/include -isystem ../src/engine/external/zlib -O0 -DNDEBUG -std=c++20 -ffloat-store -fsigned-char -fno-ident -Wall -Wextra -Wno-format -Wclass-memaccess -Wduplicated-branches -Wduplicated-cond -Wlogical-op -Wno-missing-field-initializers -Wno-nullability-completeness -Wno-psabi -Wno-unused-parameter -Wrestrict -Wshadow=global -Wsuggest-override"
+          run_case() {
+            name="$1"
+            shift
+            echo "===== $name ====="
+            g++ $COMMON "$@" -c ../src/steam/steam_api_stub.cpp -o "diag-$name.o" > "../diag-$name.log" 2>&1
+            code=$?
+            echo "exit=$code"
+            cat "../diag-$name.log"
+            ls -l "diag-$name.o" 2>&1
+          }
+          run_case baseline
+          run_case bigobj -Wa,-mbig-obj
+          run_case prefixmap -ffile-prefix-map="$GITHUB_WORKSPACE"=/TClient -ffile-prefix-map="$GITHUB_WORKSPACE/build-x86"=/TClient
+          run_case bigobj-prefixmap -Wa,-mbig-obj -ffile-prefix-map="$GITHUB_WORKSPACE"=/TClient -ffile-prefix-map="$GITHUB_WORKSPACE/build-x86"=/TClient
+          exit 0
+
       - name: Build client
         run: |
           set -o pipefail
