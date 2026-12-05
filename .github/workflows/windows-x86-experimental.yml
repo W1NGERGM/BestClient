@@ -116,6 +116,17 @@ jobs:
           ls -l CMakeFiles/steam_api.dir/src/steam/steam_api_stub.cpp.obj 2>&1
           exit 0
 
+      - name: Test relative source path from build directory
+        run: |
+          set +e
+          cd build-x86
+          g++ -DCONF_AUTOUPDATE -DCONF_DISCORD -DCONF_INFORM_UPDATE -DGLEW_STATIC -DNOGDI -DNOMINMAX -DNTDDI_VERSION=0x06000000 -DUNICODE -DWIN32_LEAN_AND_MEAN -D_FILE_OFFSET_BITS=64 -D_GLIBCXX_ASSERTIONS -D_LIBCPP_DEBUG=0 -D_UNICODE -D_WIN32_WINNT=0x0600 -Dsteam_api_EXPORTS -I src -I ../src -I ../src/rust-bridge -isystem ../ddnet-libs/curl/include -isystem ../ddnet-libs/sqlite3/include -isystem ../src/engine/external/zlib -O0 -DNDEBUG -std=c++20 -ffloat-store -fsigned-char -fno-ident -Wall -Wextra -Wno-format -Wclass-memaccess -Wduplicated-branches -Wduplicated-cond -Wlogical-op -Wno-missing-field-initializers -Wno-nullability-completeness -Wno-psabi -Wno-unused-parameter -Wrestrict -Wshadow=global -Wsuggest-override -c ../src/steam/steam_api_stub.cpp -o steam-stub-relative.o > ../steam-stub-relative.log 2>&1
+          result=$?
+          echo "Relative-path compile exit code: $result"
+          cat ../steam-stub-relative.log
+          ls -l steam-stub-relative.o 2>&1
+          exit 0
+
       - name: Build client
         run: |
           set -o pipefail
