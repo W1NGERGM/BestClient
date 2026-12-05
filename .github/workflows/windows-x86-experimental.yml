@@ -64,7 +64,10 @@ jobs:
             -DDEV=OFF
 
       - name: Build client
-        run: cmake --build build-x86 --config Release --target game-client
+        run: |
+          set -o pipefail
+          cmake --build build-x86 --config Release --target game-client --verbose --parallel 1 2>&1 | tee build-x86.log
+
 
       - name: Create Windows package
         run: |
