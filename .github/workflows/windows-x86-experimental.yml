@@ -53,6 +53,16 @@ jobs:
           rustc --version
           rustup target list --installed
 
+      - name: Test MinGW C++ compiler independently
+        run: |
+          set -euxo pipefail
+          printf 'int main() { return 0; }\n' > compiler-smoke.cpp
+          command -v g++
+          g++ -print-prog-name=cc1plus
+          g++ -v -c compiler-smoke.cpp -o compiler-smoke.o 2>&1 | tee compiler-smoke.log
+          test -s compiler-smoke.o
+          file compiler-smoke.o
+
       - name: Configure x86 build
         run: |
           cmake -S . -B build-x86 -G Ninja \
@@ -69,7 +79,6 @@ jobs:
         run: |
           set -o pipefail
           cmake --build build-x86 --config Release --target game-client --verbose --parallel 1 2>&1 | tee build-x86.log
-
 
       - name: Create Windows package
         run: |
