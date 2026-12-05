@@ -60,6 +60,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DPREFER_BUNDLED_LIBS=ON \
             -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
+            '-DCMAKE_CXX_FLAGS=-v -fdiagnostics-color=never' \
             -DVULKAN=OFF \
             -DDOWNLOAD_GTEST=OFF \
             -DDEV=OFF
