@@ -59,6 +59,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/mingw32-msys2.toolchain \
             -DCMAKE_BUILD_TYPE=Release \
             -DPREFER_BUNDLED_LIBS=ON \
+            -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
             -DVULKAN=OFF \
             -DDOWNLOAD_GTEST=OFF \
             -DDEV=OFF
