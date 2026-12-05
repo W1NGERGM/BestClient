@@ -96,7 +96,9 @@ jobs:
           ninja -C build-x86 -v CMakeFiles/steam_api.dir/src/steam/steam_api_stub.cpp.obj 2>&1 | tee steam-stub-exact.log
           result=${PIPESTATUS[0]}
           echo "Exact compile exit code: $result"
-          find build-x86 -type f \\( -name '*steam_api_stub*' -o -name '*.ii' -o -name '*.s' \\) -print
+          find build-x86 -type f -name '*steam_api_stub*' -print
+          find build-x86 -type f -name '*.ii' -print
+          find build-x86 -type f -name '*.s' -print
           exit 0
 
       - name: Build client
